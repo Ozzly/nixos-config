@@ -74,7 +74,7 @@
     ripgrep
     caligula
     zoxide
-    anki
+    # anki
     ffmpeg
     unrar
     p7zip
@@ -88,7 +88,7 @@
     libreoffice
     javaPackages.compiler.openjdk21
     mpd
-    tutanota-desktop
+    # tutanota-desktop
     fastfetch
     pacman
     melonds
@@ -99,7 +99,7 @@
     glfw
     libxtst
     whatsapp-electron
-    rose-pine-cursor
+    # rose-pine-cursor
     # catppuccin-gtk
     firefox
     yazi
@@ -107,29 +107,29 @@
     busybox
     python313
     python313Packages.pytest
-    platformio
+    # platformio
     gcc
     bat
     unityhub
     dotnet-sdk
     libfido2
-    doxygen
+    # doxygen
     aseprite
     smartmontools
     qdiskinfo
-    blanket
-    craftos-pc
+    # blanket
+    # craftos-pc
     vscode
     bash-language-server
     clang-tools
     #docker-language-server
     nil
     nixpkgs-fmt
-    termusic
+    # termusic
     yt-dlp
     dig
-    discordo
-    youtube-tui
+    # discordo
+    # youtube-tui
     mpv
     kdePackages.okular
     readest
@@ -223,7 +223,15 @@
 
   services.flatpak.enable = true;
 
- 
+  services.earlyoom = {
+    enable = true;
+    freeMemThreshold = 7;
+    freeMemKillThreshold = 6;
+    extraArgs = [
+      "--avoid '(pipewire|librewolf|firefox)'"
+      "--prefer '(helium|chromium)'" 
+    ];
+  };
 
 
 

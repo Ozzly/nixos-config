@@ -50,7 +50,10 @@
       "vi" = "nvim";
     };
 
-    initContent = "bindkey '^f' autosuggest-accept";
+    initContent = ''
+      bindkey '^f' autosuggest-accept
+      eval "$(devenv hook zsh)"
+    '';
 
     envExtra = ''
       export CODESTATS_API_KEY="$(cat $HOME/.dotfiles/secrets/codestats.key)"
@@ -116,7 +119,6 @@
     };
   };
 
-  programs.concord.enable = true;
 
   programs.kitty.enable = true;
   programs.kitty.font = {
